@@ -545,13 +545,13 @@ function generateBouquetSilhouette(count) {
 
 function setupBouquet() {
   bouquetGroup = new THREE.Group();
-  bouquetGroup.position.set(0, 0.2, 0);
-  bouquetGroup.scale.setScalar(0.72);
+  bouquetGroup.position.set(0, 0.25, 0);
+  bouquetGroup.scale.setScalar(0.64); // dikecilkan sedikit agar muat di HP
   bouquetGroup.visible = false;
   scene.add(bouquetGroup);
 
   flowerGroup = new THREE.Group();
-  flowerGroup.scale.setScalar(1.35);
+  flowerGroup.scale.setScalar(1.72);
   bouquetGroup.add(flowerGroup);
 
   wrapperGroup = new THREE.Group();
@@ -989,8 +989,8 @@ function createEnvelope() {
 
   bouquetGroup.add(envelopeGroup);
 
-  const width = 1.15;
-  const height = 0.78;
+  const width = 1.38;
+  const height = 0.94;
 
   const envelopeMaterial = new THREE.MeshPhysicalMaterial({
     color: 0xf5a6c8,
@@ -1159,7 +1159,7 @@ function createEnvelope() {
      UKURAN FOTO DIPERBESAR: 1.25 x 1.55 (≈½ tinggi buket)
      ========================================================== */
     envelopePhotoFrame = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.38, 1.70),
+      new THREE.PlaneGeometry(1.66, 2.04),
       new THREE.MeshBasicMaterial({
         color: 0xffd5e5,
         side: THREE.DoubleSide,
@@ -1168,13 +1168,13 @@ function createEnvelope() {
         transparent: true
       })
     );
-    envelopePhotoFrame.position.set(0, -0.15, 0.15);
+    envelopePhotoFrame.position.set(0, -0.18, 0.17);
     envelopePhotoFrame.renderOrder = 10;
     envelopePhotoFrame.scale.setScalar(0.001);
     envelopeGroup.add(envelopePhotoFrame);
 
     envelopePhoto = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.28, 1.58),
+      new THREE.PlaneGeometry(1.54, 1.90),
       new THREE.MeshBasicMaterial({
         map: envelopePhotoTexture,
         side: THREE.DoubleSide,
@@ -1183,7 +1183,7 @@ function createEnvelope() {
         transparent: true
       })
     );
-    envelopePhoto.position.set(0, -0.15, 0.16);
+    envelopePhoto.position.set(0, -0.18, 0.18);
     envelopePhoto.renderOrder = 11;
     envelopePhoto.scale.setScalar(0.001);
     envelopeGroup.add(envelopePhoto);
@@ -1198,7 +1198,7 @@ function createEnvelope() {
   const flapShape = new THREE.Shape();
   flapShape.moveTo(-width / 2, 0);
   flapShape.lineTo(width / 2, 0);
-  flapShape.lineTo(0, -0.5);
+  flapShape.lineTo(0, -0.62);
   flapShape.closePath();
 
   const flapMesh = new THREE.Mesh(
@@ -1246,7 +1246,7 @@ function createEnvelope() {
   sealCenter.position.z = 0.025;
   envelopeSeal.add(sealCenter);
 
-  envelopeSeal.position.set(0, 0.12, 0.13);
+  envelopeSeal.position.set(0, 0.15, 0.15);
   envelopeGroup.add(envelopeSeal);
 
   envelopeGroup.userData.initialized = true;
@@ -1290,7 +1290,7 @@ function updateEnvelope(t) {
 
   const appearEase = easeOutBack(appearProgress);
 
-  const baseScale = 0.68;
+  const baseScale = 0.62;
   const appearScale = lerp(
     0.001,
     baseScale,
@@ -1310,10 +1310,10 @@ function updateEnvelope(t) {
   const forwardEase = easeInOutCubic(forwardProgress);
 
   envelopeGroup.position.set(
-    0,
-    lerp(-0.95, -0.78, forwardEase),
-    lerp(0.40, 0.62, forwardEase)
-  );
+     0,
+     lerp(-1.05, -0.86, forwardEase),
+     lerp(0.42, 0.66, forwardEase)
+   );
 
   envelopeGroup.rotation.x = lerp(
     0.18,
@@ -1391,17 +1391,16 @@ if (envelopePhoto && envelopePhotoFrame) {
 
   // Foto naik keluar dari amplop dan berhenti DI DEPAN amplop
   const photoY = lerp(
-    -0.20,
-    0.72,
-    easeOutCubic(photoProgress)
-  );
+  -0.24,
+  0.86,
+  easeOutCubic(photoProgress)
+);
 
-  // z dinaikkan agar selalu di depan lipatan amplop
-  const photoZ = lerp(
-    0.12,
-    0.22,
-    easeOutCubic(photoProgress)
-  );
+const photoZ = lerp(
+  0.14,
+  0.26,
+  easeOutCubic(photoProgress)
+);
 
   envelopePhoto.position.set(0, photoY, photoZ + 0.01);
   envelopePhotoFrame.position.set(0, photoY, photoZ);
@@ -1934,12 +1933,12 @@ function updateCamera(t) {
   const zoomOutEnd = PHASE.MESSAGE_START + 2.0;
   const zoomOutProgress = clamp((t - zoomOutStart) / (zoomOutEnd - zoomOutStart), 0, 1);
 
-  let targetZ = 11.5;
+  let targetZ = 11.8;
   if (zoomInProgress > 0) {
-    targetZ = lerp(11.5, 9.2, easeInOutCubic(zoomInProgress));
+    targetZ = lerp(11.8, 9.8, easeInOutCubic(zoomInProgress));
   }
   if (zoomOutProgress > 0) {
-    targetZ = lerp(9.2, 10.8, easeInOutCubic(zoomOutProgress));
+    targetZ = lerp(9.2, 11.2, easeInOutCubic(zoomOutProgress));
   }
 
   camera.position.z = lerp(camera.position.z, targetZ, 0.025);
@@ -2140,11 +2139,11 @@ function playAgain() {
   envelopeRevealed = false;
 
   if (envelopeGroup) {
-    envelopeGroup.visible = false;
-    envelopeGroup.position.set(0, -0.85, 0.55);
-    envelopeGroup.rotation.set(0, 0, 0);
-    envelopeGroup.scale.setScalar(0.001);
-  }
+     envelopeGroup.visible = false;
+     envelopeGroup.position.set(0, -1.05, 0.42);
+     envelopeGroup.rotation.set(0, 0, 0);
+     envelopeGroup.scale.setScalar(0.001);
+   }
 
   if (envelopeFlap) {
     envelopeFlap.rotation.set(0, 0, 0);
@@ -2157,16 +2156,16 @@ function playAgain() {
   }
 
   if (envelopePhoto) {
-    envelopePhoto.scale.setScalar(0.001);
-    envelopePhoto.position.set(0, -0.20, 0.13);
-    envelopePhoto.rotation.set(0, 0, 0);
-  }
+     envelopePhoto.scale.setScalar(0.001);
+     envelopePhoto.position.set(0, -0.24, 0.15);
+     envelopePhoto.rotation.set(0, 0, 0);
+   }
 
   if (envelopePhotoFrame) {
-    envelopePhotoFrame.scale.setScalar(0.001);
-    envelopePhotoFrame.position.set(0, -0.20, 0.12);
-    envelopePhotoFrame.rotation.set(0, 0, 0);
-  }
+     envelopePhotoFrame.scale.setScalar(0.001);
+     envelopePhotoFrame.position.set(0, -0.24, 0.14);
+     envelopePhotoFrame.rotation.set(0, 0, 0);
+   }
 
   if (camera) camera.position.set(0, 0.6, 11.5);
 
