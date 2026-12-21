@@ -130,19 +130,6 @@
 
   <script type="module" src="script.js" id="flower-app-module"></script>
   <script>
-    // Fallback: paksa tampilkan intro jika script gagal total setelah 4 detik
-    setTimeout(function () {
-      var ls = document.getElementById('loading-screen');
-      var intro = document.getElementById('intro-screen');
-      if (ls && !ls.classList.contains('hidden')) {
-        ls.classList.add('hidden');
-      }
-      if (intro && !intro.classList.contains('active')) {
-        intro.classList.add('active');
-      }
-    }, 4000);
-  </script>
-  <script>
     document.getElementById('flower-app-module').addEventListener('error', function () {
       if (window.__showFlowerLoadError) {
         window.__showFlowerLoadError('Modul aplikasi gagal dimuat. Jangan buka index.html dengan klik dua kali; gunakan START_WINDOWS.bat.');
